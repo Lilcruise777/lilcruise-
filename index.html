@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>PrismaX Scramble</title>
+
+<style>
+body{
+font-family:Arial;
+background:#0b0b0b;
+color:white;
+text-align:center;
+}
+
+.game{
+background:#1a1a1a;
+width:350px;
+margin:auto;
+padding:25px;
+border-radius:10px;
+}
+
+#scramble{
+font-size:30px;
+letter-spacing:5px;
+color:#00eaff;
+margin:20px;
+}
+
+button{
+padding:10px;
+margin:5px;
+cursor:pointer;
+background:#00eaff;
+border:none;
+border-radius:5px;
+}
+
+input{
+padding:10px;
+width:70%;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>PrismaX Scramble Game</h1>
+
+<div class="game">
+
+<p id="scramble">Loading...</p>
+
+<input id="guess" placeholder="Type answer">
+
+<br><br>
+
+<button onclick="checkAnswer()">Submit</button>
+<button onclick="showHint()">Hint</button>
+
+<p>⏱ Time: <span id="time">10</span></p>
+
+<p>⭐ Points: <span id="score">0</span></p>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+const words = [
+
+{word:"PRISMAX", hint:"AI robotics platform"},
+{word:"ROBOTICS", hint:"Machines controlled remotely"},
+{word:"TELEOPERATION", hint:"Controlling robots remotely"},
+{word:"AI", hint:"Artificial Intelligence"},
+{word:"ETHDENVER", hint:"Crypto event PrismaX attended"},
+{word:"OPERATOR", hint:"Human controlling robot"},
+{word:"PHYSICALAI", hint:"AI interacting with real world"},
+{word:"AUTOMATION", hint:"Machines doing tasks automatically"}
+
+]
+
+let currentWord=""
+let score=0
+let time=10
+let timer
+
+function scramble(word){
+return word
+.split("")
+.sort(()=>Math.random()-0.5)
+.join("")
+}
+
+function newWord(){
+
+clearInterval(timer)
+
+let random=words[Math.floor(Math.random()*words.length)]
+
+currentWord=random.word
+
+document.getElementById("scramble").innerText=scramble(currentWord)
+
+time=10
+document.getElementById("time").innerText=time
+
+timer=setInterval(()=>{
+
+time--
+
+document.getElementById("time").innerText=time
+
+if(time==0){
+
+document.getElementById("message").innerText="⏱ Time up!"
+newWord()
+
+}
+
+},1000)
+
+}
+
+function checkAnswer(){
+
+let guess=document.getElementById("guess").value.toUpperCase()
+
+if(guess==currentWord){
+
+score+=10
+document.getElementById("score").innerText=score
+
+document.getElementById("message").innerText="✅ Correct!"
+
+newWord()
+
+}else{
+
+document.getElementById("message").innerText="❌ Try again"
+
+}
+
+document.getElementById("guess").value=""
+
+}
+
+function showHint(){
+
+let hint=words.find(w=>w.word==currentWord).hint
+
+document.getElementById("message").innerText="💡 "+hint
+
+}
+
+newWord()
+
+</script>
+
+</body>
+  </html>
